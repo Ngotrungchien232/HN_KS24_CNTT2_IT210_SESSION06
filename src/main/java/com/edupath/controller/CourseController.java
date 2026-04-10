@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import javax.swing.*;
 import java.util.List;
 
 @Controller
@@ -15,9 +16,12 @@ import java.util.List;
 public class CourseController {
     @Autowired
     private CourseService service;
-
+//    @Autowired private CourseService service; =
+//    Spring tự động tiêm CourseService vào
+//    CourseController để controller dùng mà không phải khởi tạo thủ công.
     // list + filter
     @GetMapping("/list")
+    //RequestParam = lấy dữ liệu từ tham số trên URL và đưa vào biến trong controller.
     public String list(@RequestParam(name = "level", defaultValue = "ALL") String level,
                        @RequestParam(name = "fee", defaultValue = "0") double fee,
                        Model model) {
@@ -51,6 +55,7 @@ public class CourseController {
 
     // delete
     @PostMapping("/delete/{id}")
+    // @PathVariable dùng để lấy giá trị nằm trong đường dẫn URL (URL path), thường là {id}
     public String delete(@PathVariable ("id") String id, RedirectAttributes ra) {
         boolean ok = service.delete(id);
         if (!ok) {

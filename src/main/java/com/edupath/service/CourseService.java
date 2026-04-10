@@ -25,8 +25,24 @@ public class CourseService {
         return course != null ? course : new Course();
     }
 
-    public void update(Course course) {
-        repo.update(course);
+    public boolean update(Course course) {
+        if (course == null || course.getId() == null || course.getId().isBlank()) {
+            return false;
+        }
+        if (course.getFee() < 0) {
+            return false;
+        }
+
+        Course existing = repo.findById(course.getId());
+        if (existing == null) {
+            return false;
+        }
+
+
+        existing.setFee(course.getFee());
+        existing.setStartDate(course.getStartDate());
+
+        return repo.update(existing);
     }
 
     public boolean delete(String id) {

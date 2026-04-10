@@ -40,14 +40,15 @@ public class CourseRepository {
                 .findFirst().orElse(null);
     }
 
-    public void update(Course course) {
+    public boolean update(Course course) {
         for (Course c : courses) {
             if (c.getId().equals(course.getId())) {
                 c.setFee(course.getFee());
                 c.setStartDate(course.getStartDate());
-                break;
+                return true;
             }
         }
+        return false;
     }
 
     public void delete(String id) {
